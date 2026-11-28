@@ -1,0 +1,72 @@
+/*
+Question: What are the highest-paying skills for data engineers?
+- Calculate the median salary for each skill required in data engineer positions
+- Focus on jobs in India  with specified salaries
+- Include skill frequency to identify both salary and demand
+- Why? Helps identify which skills command the highest compensation while also showing 
+    how common those skills are, providing a more complete picture for skill development priorities
+*/
+
+
+SELECT 
+    skills,
+    MEDIAN(jpf.salary_year_avg) AS median_salary,
+    COUNT(jpf.*) AS demand_count,
+FROM
+    job_postings_fact AS jpf
+INNER JOIN skills_job_dim AS sjd 
+    ON jpf.job_id = sjd.job_id
+INNER JOIN skills_dim AS sd 
+    ON sjd.skill_id = sd.skill_id
+WHERE jpf.job_title_short = 'Data Engineer'
+    -- AND jpf.job_work_from_home = True
+    AND jpf.job_location = 'India'
+GROUP BY 
+    sd.skills
+HAVING
+    COUNT(jpf.*) >= 100
+ORDER BY 
+    median_salary DESC
+LIMIT 25;
+
+/*
+────────────┬───────────────┬──────────────┐
+│   skills   │ median_salary │ demand_count │
+│  varchar   │    double     │    int64     │
+├────────────┼───────────────┼──────────────┤
+│ postgresql │      165963.0 │          224 │
+│ r          │      155799.0 │          169 │
+│ excel      │      145257.0 │          119 │
+│ pandas     │      142500.0 │          130 │
+│ kubernetes │      139000.0 │          351 │
+│ tableau    │      135450.0 │          433 │
+│ linux      │      130500.0 │          168 │
+│ git        │      127700.0 │          410 │
+│ gcp        │      125200.0 │          563 │
+│ power bi   │      124900.0 │          349 │
+│ ssis       │      124625.0 │          138 │
+│ python     │      120000.0 │         2253 │
+│ azure      │      119875.0 │         1288 │
+│ sql        │      119875.0 │         2406 │
+│ java       │      110625.0 │          848 │
+│ bigquery   │      109836.5 │          277 │
+│ mysql      │      108739.0 │          267 │
+│ nosql      │      108261.5 │          527 │
+│ go         │      104929.5 │          225 │
+│ hadoop     │      101250.0 │          848 │
+│ spark      │       99011.5 │         1451 │
+│ oracle     │       96773.0 │          351 │
+│ mongodb    │       96773.0 │          504 │
+│ aws        │       96773.0 │         1392 │
+│ airflow    │       96773.0 │          622 │
+└────────────┴───────────────┴──────────────┘
+  25 rows                         3 columns
+
+Key insights
+- PostgreSQL leads the ranking: It has the highest median salary (165,963) among the 25 skills.
+- R commands a high salary: Despite having relatively low demand (169), its median salary is 155,799.
+- Excel and Pandas are interesting findings: Both have relatively low demand but surprisingly high median salaries.
+- Kubernetes offers a strong combination: Its median salary is 139,000, with 351 associated job postings.
+Interpretation: Specialized technical skills and certain analytical tools appear among the highest-paying skills, although their relatively low frequency means we should be cautious about generalizing their salary premiums.
+
+*/
