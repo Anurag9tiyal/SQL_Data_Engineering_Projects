@@ -1,2 +1,2 @@
-SELECT 44 AS answer;
+SELECT 42 AS answer;
  
