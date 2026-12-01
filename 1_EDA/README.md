@@ -1,4 +1,4 @@
-# Exploratory Data Analysis with SQL: Job Market Analysis
+# 🔍 Exploratory Data Analysis w/ SQL: Job Market Analytics
 
 ![Project 1 Overview](../images/1_1_Project1_EDA.png)
 
